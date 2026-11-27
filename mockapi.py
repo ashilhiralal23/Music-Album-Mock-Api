@@ -1,3 +1,4 @@
+
 """
 Mock API Exercise: Music Album
 
@@ -11,7 +12,7 @@ import requests
 
 # TODO (SETUP): Replace this placeholder with your own mockapi.io
 # resource URL, e.g. "https://<your-project-id>.mockapi.io/album/<AlbumName>"
-API_ENDPOINT = "PASTE_YOUR_MOCKAPI_URL_HERE"
+API_ENDPOINT = "https://6b084d1658419b87a439776a.mockapi.io/books"
 
 # ============================================================
 # 1. GET METHOD (worked example, given to you)
@@ -56,6 +57,20 @@ print("--- CREATING A NEW SONG ---")
 
 # Write your POST code here:
 
+newSong = {
+    "id": "4",
+    "name": "Blinding Lights",
+    "rate": "8"
+}
+
+try:
+    responseOfNewSong = requests.post(API_ENDPOINT, json=newSong)
+    print("Status Code: ", responseOfNewSong.status_code)
+    responseOfNewSong.raise_for_status()
+    print(responseOfNewSong.json())
+
+except requests.exceptions.HTTPError as httperror:
+    print("HTTP POST ERROR: ", httperror)
 
 
 # ============================================================
@@ -75,6 +90,23 @@ print("--- REPLACING A SONG ---")
 
 # Write your PUT code here:
 
+updatedSong = {
+    "id": "2",
+    "name": "Shape of You",
+    "rate": "7"
+}
+
+try:
+    responseOfReplacement = requests.put(
+        API_ENDPOINT + "/2",
+        json=updatedSong
+    )
+    print("Status Code: ", responseOfReplacement.status_code)
+    responseOfReplacement.raise_for_status()
+    print(responseOfReplacement.json())
+
+except requests.exceptions.HTTPError as httperror:
+    print("HTTP PUT ERROR: ", httperror)
 
 
 # ============================================================
@@ -93,4 +125,27 @@ print("--- DELETING A SONG ---")
 #   6. Bonus: GET that same id, confirm it now errors.
 
 # Write your DELETE code here:
+
+try:
+    deleteSong = requests.delete(API_ENDPOINT + "/3")
+    print("Status Code: ", deleteSong.status_code)
+    deleteSong.raise_for_status()
+
+    if deleteSong.text:
+        print(deleteSong.json())
+    else:
+        print("Song deleted successfully.")
+
+    # Bonus: GET that same id to confirm deletion
+    confirmDelete = requests.get(API_ENDPOINT + "/3")
+    print("Confirmation Status Code: ", confirmDelete.status_code)
+
+    if confirmDelete.status_code == 404:
+        print("Confirmed: Song with ID 3 has been deleted.")
+    else:
+        print("Please check whether the song was deleted.")
+
+except requests.exceptions.HTTPError as httperror:
+    print("HTTP DELETE ERROR: ", httperror)
+
 
