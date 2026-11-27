@@ -1,4 +1,3 @@
-
 """
 Mock API Exercise: Music Album
 
@@ -10,8 +9,7 @@ Mock API Exercise: Music Album
 
 import requests
 
-# TODO (SETUP): Replace this placeholder with your own mockapi.io
-# resource URL, e.g. "https://<your-project-id>.mockapi.io/album/<AlbumName>"
+
 API_ENDPOINT = "https://6b084d1658419b87a439776a.mockapi.io/books"
 
 # ============================================================
